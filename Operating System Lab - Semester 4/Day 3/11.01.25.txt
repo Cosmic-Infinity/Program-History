@@ -1,0 +1,24 @@
+$ ls -a x
+
+if done on an empty folder, this will show you there exists a '.' (current context) and '..' (parent context)
+
+so x has multiple names for the OS. One name is 'x' and another name is '.'
+now if the make another folder within x named y (mkdir x/y)
+then x will have 3 names. One is 'x', another is '.' and another is 'y/..'
+
+$ x=`date`
+$ x=`ls -l`
+$ x=`cat f1.txt`
+
+
+$ read x
+$ read -p x [gives an input prompt]
+
+$ if [ $x operator $y ]
+then
+statements
+else
+statements
+fi
+
+operators may be -gt, -ge, -lt, -le, -ne, -eq, -o, -a

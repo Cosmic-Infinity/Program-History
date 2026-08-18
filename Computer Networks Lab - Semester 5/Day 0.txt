@@ -1,0 +1,101 @@
+14.7.25
+
+
+
+Socket Programming (for the most part) : prerequisites
+	|- C Language (for deeper understanding)
+		|- Have a good grasp on functions.
+		|- Structures
+		|- Pointers
+
+
+Computer networks
+	|- two or more entities
+	|- sharing information
+	|- in form of electromagnetic signal
+	|- to achieve communication
+
+
+Basic requirement for communication
+	|- Device
+	|- Communication medium
+		|- Wired
+			|- Ethernet/LAN cable (Twisted pair)
+			|- Coaxial cable
+			|- Fibre optic
+		|- Wireless
+			|- WiFi (802.11)
+	|- NIC (network interface card)
+	|- Application (Software)
+		
+
+
+
+
+
+
+		  Connection/Medium	
+C1----------------N x [Router/Switches]-----------------C2
+|  \_NIC						| \_NIC
+|							|
+Application						Application
+
+
+
+
+
+
+
+C1							C2
+__________________
+Application Layer |(User Space)			Application Layer
+(msg. generated here)						|
+__________________|						^
+		  |[Socket here)				|
+Transport	  |(Kernel Space)				|
+__________________|						|
+Network		  |(Kernel Space)				|
+__________________|						|
+Data Link	  |(Kernel Space)				|
+__________________|						|
+Physical	  |--------------[Medium/Cable]----->Physical-->|
+__________________|(Kernel Space)
+
+
+Socket is the interface between the Application and Transport layer
+
+Application layer -> to -> Transport layer = Sending data
+Transport layer -> to -> Application layer = Receiving data
+
+
+
+[Extra: remember how size of int is 4byte in java? that is dependent on hardware and and OS targeting. a 32bit OS on top of a 64bit hardware will fallback to 32bit, and hence 4byte. in 64bit systems it might take 8byte instead]
+
+
+
+
+int num = 258;
+
+	1	 2	 3	  4	
+258 = 00000000|00000000|00000001|00000010
+	MSB			   LSB
+
+
+There is no such standard if the data should be stored in the memory as 1234 or 4321
+if the left hand side denotes the lower memory address
+1234 is Big-Endian
+4321 is Little-Endian [LLL - Least(significant. byte) Little(endian) Lowest(memory location)]
+
+Intel followed little endian
+Motorola followed big endian
+
+suffice to say there is no standard
+
+Endianness : the order/the way in which data is stored in memory with respect to MSB and LSB
+-------------------------------------------------------
+Now if sender follows big endian, and receiver follows little endian. Catastrophe!
+-------------------------------------------------------
+
+
+
+

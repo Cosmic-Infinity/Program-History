@@ -1,0 +1,16 @@
+State Space algorithms
+Adversarial models (say chess)
+Optimization algorithms
+Logic/Propositional/Predicate to represent real world
+Probabilistic models
+Planning
+
+
+Statistics/Linear Algebra(less data) 
+->+(more data) statistical learning 
+->+(processing power) machine learning 
+-> deep learning (becomes black box)
+
+
+
+

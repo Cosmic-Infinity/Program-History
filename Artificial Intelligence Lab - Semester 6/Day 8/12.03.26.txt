@@ -1,0 +1,8 @@
+MCTS - Monte Carlo Tree Search
+
+Read up on it.
+Write about it, and how it is implemented in LLM
+Use a small LLM without reasoning.
+Implement MCTS in it
+
+

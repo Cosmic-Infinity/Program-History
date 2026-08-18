@@ -1,0 +1,120 @@
+Q. Write a program to display 1st line of each file (only files) in the current directory
+
+for f in `echo *`
+do
+	head -1 $f
+done
+
+
+-------------------------------
+Arrays
+-------------------------------
+
+
+arr=(10 11 23)	#declare an array
+echo ${arr[1]}	# print value of index 1
+echo ${arr[*]}	# print all elements
+
+
+
+NOTE: echo * 	# will print all files in current directory
+
+
+-------------------------------
+For loop
+-------------------------------
+
+
+behaves like foreach loop.
+
+$ for a in 10 20 30 kiit
+  do
+	echo $a		#prints 10 20 30 kiit
+  done
+
+
+$ for f in `echo *`
+ do
+	echo $f		#prints all the file name in current directory in next lines
+ done
+
+
+$ for f in ${arr[*]}
+ do
+	echo $f		#prints all the values in array arr[]
+ done
+
+
+
+-------------------------------
+Functions
+-------------------------------
+fun1()
+{
+	echo "hello function"
+}
+
+echo "start"
+fun1
+echo "end"
+
+
+
+
+NOTE: semicolon is the equivalent to change of command/line change.
+Eg: $ clear; pwd
+
+
+Q. Write a program, read a number in digit, echo in words.
+
+a=0
+read -p "Enter a number: " a
+
+if [ $a -eq 0 ]; then
+    echo "Zero"
+else
+    if [ $a -eq 1 ]; then
+        echo "One"
+    else
+        if [ $a -eq 2 ]; then
+            echo "Two"
+        fi
+    fi
+fi
+
+
+OR you can use elif
+a=0
+read -p "Enter a number" a
+if [ $a -eq 0 ]; then
+	echo "Zero"
+elif [ $a -eq 1 ]; then
+	echo "one"
+elif [ $a -eq 2 ]; then
+	echo "two"
+fi
+
+
+
+
+-------------------------------
+Switch Case
+-------------------------------
+
+NOTE: ;; is equivalent to break
+
+echo "Enter a digit"
+read num
+case $num in
+0) echo "zero" ;;
+1) echo "one" ;;
+2) echo "two" ;;
+3) echo "three" ;;
+4) echo "four" ;;
+5) echo "five" ;;
+6) echo "six" ;;
+7) echo "seven" ;;
+8) echo "eight" ;;
+9) echo "nine" ;;
+*) echo "INVALID" ;;
+esac

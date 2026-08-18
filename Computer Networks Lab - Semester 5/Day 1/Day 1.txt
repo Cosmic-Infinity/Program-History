@@ -1,0 +1,73 @@
+21.7.25
+
+
+1. Write a C program to swap the contents of 2 variables using command line input.
+
+
+#include <stdio.h>
+#include <stdlib.h>
+int main(int argc,char* argv[]){
+	int sum;
+	sum = atoi(argv[1]) + atoi(argv[2]);
+	printf("%d", sum);
+	return 0;
+}
+
+
+where argc is argument count
+argv[] is array of character pointers (argument vector)
+atoi() is a predefined function in stdlib.h and stands for ascii to int
+
+
+doing 
+> ./a.out 10 20
+
+will place these values
+argv[0] - a.out
+argv[1] - 10
+argv[2] - 20
+
+
+2. Write a C program to assign values to each member of the following structure. Pass populated structure to a function using call by value and call by address, print values of each members of the structure.
+
+struct student_info{
+	int roll_no;
+	char name[50];
+	float CGPA;
+	struct dob age;
+};
+
+
+3. Write a C program to extract each byte from a given number and store them in separate character variables and print the contents of those variables.
+
+
+int num = 258;
+char LSB = num & 255;
+	   num & 0x000000FF;
+char nextLSB = (num & 0x0000FF00)>>8;
+
+
+4. Write a C program to enter a number and store the number across the following structure and print the content of each member of the structure. Then aggregate each member of the structure to form the original number and print and print the same.
+
+struct pkt{
+	char ch1; //LSB
+	char ch2[2];
+	char ch3; //MSB
+}
+
+
+5. Write a C program to check whether the Host machine is in Little Endian or Big endian. Enter a number, print the contents of each byte location and convert the endianness of the same, i.e. Little endian to Big-Endian and vice versa.
+
+int num=250; //LSB = 2, 1, 0 ,0
+
+char* ptr = (char*)&num; // we take address of num, but only to the first byte chunk's address;
+printf("%d", *ptr); //if Little endian, it'll print 2, if big endian it'll print 0 based on this input.
+ptr++; //character pointer advances to next byte address in memory
+printf("%d", *ptr); //prints next byte value, 1 in case of LE, 0 in case of BE
+
+
+
+
+
+
+

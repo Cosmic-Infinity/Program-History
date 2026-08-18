@@ -1,0 +1,3 @@
+Models
+Implementation of Linear Regression and Logistic Regression
+scikit-learn has many of these models built in, and ready to call. use it.

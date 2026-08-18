@@ -1,0 +1,90 @@
+mkdir -p (creates parent folders if they do not exist already)
+
+mkdir a/b/c [ERROR: a b does not exist]
+mkdir -p a/b/c [Runs fine. and creates a/b if it doesn't already exist]
+
+-------------------------------------------------------------------------------------------------
+
+rm -r (recursive delete. works on folders too)
+
+rm -r a [Runs fine. deletes all the files/folders even if they're not empty]
+
+-------------------------------------------------------------------------------------------------
+
+other common commands are
+
+cat (transfer console input to console output)
+rm
+cp
+mv
+
+-------------------------------------------------------------------------------------------------
+
+cat
+cat > f1
+cat < f1
+cat <f1 >f2
+cat <f1 >f2 2>e (error redirection in file e. if f1 error occurs, f2 will still be created empty.)
+
+by default implicitly 0 and 1 may be assumed. 0 [0<] is for output redirection, 1 [1<] for input redirection, and 2 [2>] for error redirection.
+
+
+---------------------------------------------------------------------------------------------------
+
+cp f1.txt f2.txt [creates f2.txt if it doesn't exist]
+
+feel free to use ../ for parent, and ./ for current directory.
+Remember in Linux environment you needed ./ for the executable? yeah, using ./ is explicitly telling the OS the file is not a normal file, it contains some user defined code.
+
+---------------------------------------------------------------------------------------------------- 
+
+oh yeah, and a quick way to rename is to use the mv command as
+mv f1.txt f2.txt [moved f1.txt to f2.txt effectively renaming the file]
+
+move and rename is a combined task
+
+----------------------------------------------------------------------------------------------------
+
+Quotation marks: 
+' (single quote)
+" (double quote)
+` (also called back quote. on the tilda key)
+
+$ date (outputs current date)
+$ date > f1.txt (redirects output to f1.txt)
+$ a=`date` [DO NOT use spaces around the equal to] (stores the output of date command to a variable)
+$ echo $a (prints the value stored in variable a)
+
+$ a=10
+$ b=20
+$ expr $a + $b (prints 30)
+$ expr $a * $b (ERROR)
+$ expr $a \* $b (multiplies to give output 200)
+$ c=`expr $a \* $b` (remember, no redirecting here, we use assignment and `expressions/commands`)
+$ echo "Addition of numbers is " $c (prints "Addition of numbers is 200")
+$ echo "value of multiplication of $a and $b is " $c (prints "value of multiplication of 20 and 10 is  200") [i.e. double quote evaluates the $a and $b]
+$ echo 'value of multiplication of $a and $b is ' $c (prints "value of multiplication of $a and $b is  200") [i.e. single quote does NOT evaluate the $a and $b]
+
+
+Now, put it all in a file.sh file, and run it, all the commands will be executed in sequence.
+Although, it will run fine if it doesn't have the extension.
+use the command 
+$ sh file.sh
+Although, directly using 
+$ ./file.sh [ERROR. No execute permission. Which we have to grant manually]
+
+
+----------------
+
+kernel + shell = OS
+kernel provides control to HW
+shell provides interface (commands) to user for interacting with kernel
+
+$ cat /etc/shells
+
+echo $SHELL (tells you which shell you are using)
+the legacy burn shell (bash is 'burn again' or a modified burn)
+this legacy version considers * as a reserved/meta character, so we cannot use it for multiplication directly.
+
+
+

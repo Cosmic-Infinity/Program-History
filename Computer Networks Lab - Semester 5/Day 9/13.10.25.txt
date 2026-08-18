@@ -1,0 +1,80 @@
+Multi Client TCP
+
+
+C1----|
+C2----|
+C3----|
+.     |=-------	Server
+.     |
+.     |
+Cn----|
+
+
+while(1){
+	...accept();
+	...recv();
+	...send();
+}
+
+Problem? accept() is a blocking api, so unless a client connects, the accept will wait.
+again, recv() is blocking, so when a client connects and does not send any data, the control will wait at recv(). Now if any new client request comes, it will wait in the listen queue, waiting for recv from c1 to finish.
+Hence effectively, one client prevented all other clients from ever connecting (established).
+
+This, is a Sequential (TCP) Server Design. One client at a time.
+
+Does it compulsorily need multiple threads? No. Time Slicing. CPU Scheduling.
+
+
+To achieve parallelism, we may use (majorly):
+1. multiple process (fork) - multiple child process of the server
+2. multiple threads
+3. I/O multiplexing (select)
+
+
+
+Let us use fork() - create multiple a child process
+
+while(1){
+	...accept(); <--- done only by the parent
+	...fork(); <---- The child will take care of recv() and send() of each client.
+	   ...recv();
+	   ...send();
+}
+
+hence, CPU scheduling effectively takes care of the blocking calls.
+This, is a Parallel (TCP) Server Design. Multiple clients at a time.
+
+fork() returns 2 values, one to the parent (+ve integer child PID) saying who is the newly created child is. and one to the child (+ve int 0, or -1 if fail say no memory)
+
+
+while(1){
+    
+    accept();  // parent
+    int ret = fork();
+    if(ret == 0){
+        recv();    // child
+        send();
+    }
+}
+
+Each process has 4 segments in it's address space
+Stack (grows downward)
+-----
+	(effectively the size competing between stack and heap)
+----- (grows upward)
+Heap
+Data
+Code
+
+The child segment gets a "copy" of the parent's address space. Hence even all the open file descriptors are copied
+
+
+Hence when one client is connected 2 sockets are open, 1 file descriptor for the process' own socket, one socket for client. Now if forked, child gets a "copy" of those two. Now, 4 fd available (technically just 2, but considering the link count, 4).
+The fd1 = socket(), fd2 = accept().
+Parent only needs socket()fd1 since it needs to listen for connection, and Child only needs accept()fd2 to handle send/recv.
+So why keep extra sockets open?
+close fd2 in parent. close fd1 in child.
+
+NOTE: closing these won't actually close the connection file, it'll just decrement the "link" count, so that process instance loses access to the file.
+This "link count" is seen when multiple processes are accessing the same file. Closing a link from a process makes the link disappear, so for that specific process, the file (connection) may not as well exist.
+Under the hood, the OS will auto close the file when the link count hits 0.

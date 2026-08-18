@@ -1,0 +1,31 @@
+1. Enter marks of 5 subject and display total, average, and percentage.
+
+echo "Enter marks of 1st subject"
+read a
+echo "Enter marks of 2nd subject"
+read b
+echo "Enter marks of 3rd subject"
+read c
+echo "Enter marks of 4th subject"
+read d
+echo "Enter marks of 5th subject"
+read e
+sum=`expr $a + $b + $c + $d + $e`
+echo "Total = $sum"
+echo "Average = `expr $sum \/ 5`"
+echo "Percentage = $(( ($sum * 100) / 500 ))"
+
+
+2. Write a program. Input two numbers and display the greatest.
+
+echo "Enter marks of 1st number"
+read x
+echo "Enter marks of 2nd number"
+read y
+if [ $x -gt $y ]
+then
+echo "$x is greater"
+else
+echo "$y is greater"
+fi
+

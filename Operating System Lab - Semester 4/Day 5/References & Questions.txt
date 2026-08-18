@@ -1,0 +1,54 @@
+Database like operations on the data
+
+NOTE: emp is the dummy employee table containing ID, Name, Designation, Salary in that order separated by ','
+NOTE: feel free to refer to $man command to read the manual
+
+$ cut -c 1 emp [c=character. like select of SQL, but the 1 gives how many characters we want. write 1,2,3,4,5 to print the first five characters]
+
+$ cut -d ',' -f 1,2 emp [d=delimitor, f=field. shows only the 1st and second fields, fields are defied by the ',' separator]
+
+$ paste f1 f2 [concatenates the contents of f1 and f2 line by line]
+
+$ head -n 3 emp [shows first 3 records]
+$ head -3 emp [shows first 3 records]
+$ tail -3 emp [shows last 3 records]
+
+
+Q. Assignment display only the 5th line
+$  head -5 emp | tail -1
+
+
+$ tr a A [translate. takes all following input form keyboard, takes all small a and converts it to capital A and displays it]
+$ cat emp | tr a A [pipe output of emp file to tr a A]
+$ tr a A < emp [does the same. input redirection]
+
+
+Q. Display the name and size of files shown by ls -l
+
+$ ls -l > x [write output of long list to file x]
+$ tr -s ' ' < x [replace spaces in file x content with single ' ']
+	//We basically normalized the file spaces to a single space. this will help with further processing
+$ tr -s ' ' < x > y [write the said output to file y]
+$ cut -d ' ' -f 5,9 y [show only the size and name fields]
+
+
+$ sort filename-or-piped-input [sorts the said data alphabetically]
+
+
+Write a command or program to display all the even lines of a file.
+lines=`cat emp | wc -l`
+a=1
+while [ $a -le $lines ]
+do
+  x=`expr $a % 2`
+  if [ $x -eq 0 ]
+  then
+    temp=`head -$a emp | tail -1`
+    echo "$temp"
+  fi
+  a=`expr $a + 1`
+done
+
+
+
+

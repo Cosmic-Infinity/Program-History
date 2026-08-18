@@ -1,0 +1,15 @@
+A* Path Finding
+
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 G 
+1 1 1 1 1 1 1 1 1 1 0 1 1 1 1 1 
+1 1 1 0 0 0 0 1 1 1 0 0 0 0 1 1 
+1 1 1 0 1 1 0 1 1 1 1 1 1 0 0 1 
+1 1 1 0 1 1 0 1 0 0 0 1 1 1 1 1  
+1 1 1 1 1 1 1 1 0 0 0 1 0 0 0 1 
+1 1 1 1 0 0 0 1 0 0 0 1 1 1 0 1 
+1 1 S 1 1 1 1 1 1 1 1 1 1 1 0 1 
+
+Test standard A* vs variants of A* on these grounds
+    1. Comleteness
+    2. Optimized
+    3. Time Complexity

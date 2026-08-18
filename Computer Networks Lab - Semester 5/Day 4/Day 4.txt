@@ -1,0 +1,91 @@
+TCP Client-sever[Reliable Communication]
+
+
+Start Server First
+
+TCP Server:
+	socket()
+	bind()
+	listen()--|_____________
+	accept()--|		|
+	send()-|___loop		|
+	recv()-|		|
+				|
+TCP Client			|
+	socket()		|
+	[bind optional]		|
+	connect()_______________|
+	send()--|___loop
+	recv()--|
+	
+
+This is not a rule, but a convention for client sends a request first.
+
+
+Why not bind in TCP Client?
+bind is done to give a name to socket, by providing a port and ip to it. if you don't call the bind, OS will bind on behalf of you.
+We may have bind error if we bind manually if the port is already being used. But if we let the OS bind it for us, it will always bind to a valid port. 
+For UDP the sender needs to know the receiver's port. for the TCP this is done during the connection establishment phase during client's connect() phase, and server's listen() accept() phase.
+
+Whenever not necessary, don't specifically call bind. Let OS handle it.
+
+Sender must know the receiver's port in TCP. So receiver must always bind. But sender may skip (UDP we can skip binding the sender (sender not server). Try.)
+
+
+
+
+listen() - listen for connections on a socket
+
+int listen(int sockfd, int backlog);
+
+listen api maintains a queue where all connect() requests are held. backlog is the size of the queue. by default this size is 5. so 5 is the no. of pending requests in the queue, at a SINGLE INSTANCE of time. If the queue is full, the next request will be DROPPED.
+whenever the accept() is called, the first request from the queue is accepted and the queue spot is emptied.
+
+So yes, 10 clients can connect to the server, but not if the connect request comes at a single instance of time.
+
+
+connect() makes the connection request
+listen() keeps the request in the queue
+accept() entertains the request
+
+
+
+
+
+ int connect(int sockfd, const struct sockaddr *addr, socklen_t addrlen);
+					|
+			the details of the server here. so server need to be bound already
+
+
+
+
+int accept(int sockfd, struct sockaddr *addr, socklen_t *addrlen);
+				|
+			the details of the sender(client) which will the populated by the OS
+
+the fd returned by the socket() is for the process' own socket, to establish connection.
+accept() returns a file/socket descriptor. this descriptor, though, is specially for data communication with the clients. basically an identifier each of the connected clients
+
+
+
+
+NOTE: the difference between send() and sendto()
+
+(ssize_t) sendto(int sockfd, const void *buf, size_t len, int flags, const struct sockaddr *dest_addr, socklen_t addrlen);
+
+(ssize_t) send(int sockfd, const void *buf, size_t len, int flags); //the details are known already during the connection phase, and need not be defined every time during send.
+
+same logic for recvfrom() and recv()
+
+
+
+
+
+int socket(int domain, int type, int protocol); //the domain is same AF-INT, type will be SOCK_STREAM (as mentioned in manual), protocol is 0(auto assign)
+
+
+
+
+
+
+

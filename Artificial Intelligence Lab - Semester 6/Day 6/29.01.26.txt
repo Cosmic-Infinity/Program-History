@@ -1,0 +1,22 @@
+Find the minimum value of the rastragin function using simulated annealing
+
+In mathematical optimization, the Rastrigin function is a non-convex function used as a performance test problem for optimization algorithms. It is a typical example of non-linear multimodal function. 
+Finding the minimum of this function is a fairly difficult problem due to its large search space and its large number of local minima. 
+
+	     n
+f(x) = An + sum(xi^2 - A.cos(2 .pi .xi))
+	     i=1
+
+
+
+
+
+
+
+
+
+
+
+
+
+

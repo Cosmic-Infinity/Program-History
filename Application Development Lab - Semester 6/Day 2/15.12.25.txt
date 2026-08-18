@@ -1,0 +1,42 @@
+Lists - []
+
+=> 0 indexed.
+=> -ve index means from the end.
+=> Can hold different data types at a time, even another list. in which case access it as a 2d list.
+=> ordered, mutable, allow duplicates
+=> lists can be sliced. (think substring) -> a[2:5] or a[2:-2] or a[2: ] or a[:-3] or a[:]
+=> a.append() to add elements to the list (mutability)
+=> a.insert(index, value) to add element to a specific position, the rest of the elements get shifted right
+=> a.remove(value), python will search for the value, remove it, then shift the rest of the elements to the lef
+=> del a[2:5] or del a[1] or del a, will delete elements in said range, index, or the variable itself. NOTE: it is a keyword/statement, not a function.
+=> 'for el in a :' for each loop
+
+
+Tuple - ()
+
+=> Ordered, Immutable, allows duplicates
+=> a[0], same way of accessing indices
+=> a[0] = 'test', gives error. Immutable
+
+
+
+
+Set - {}
+
+=> NO duplicates
+=> a.add(), to add elements
+=> NOTE: using a = {} will create a dictionary. It's a bit tricky. to create empty set use 'a = set()'
+
+
+
+Dectionary {}
+
+=> Unordered, Immutable
+a = {5:"Hi", 6:"Hello", }
+
+
+
+
+
+
+

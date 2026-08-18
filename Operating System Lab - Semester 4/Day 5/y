@@ -1,0 +1,13 @@
+total 44
+-rw-r--r-- 1 infinity infinity 449 Feb 1 09:53 emp
+-rw-r--r-- 1 infinity infinity 111 Feb 1 09:47 f1
+-rwxrwxrwx 1 infinity infinity 326 Jan 11 10:57 f1.sh
+-rw-r--r-- 1 infinity infinity 122 Feb 1 09:48 f2
+-rw-r--r-- 1 infinity infinity 61 Jan 18 10:59 f2.sh
+-rw-r--r-- 1 infinity infinity 120 Jan 18 10:52 f3.sh
+-rw-r--r-- 1 infinity infinity 62 Jan 4 10:59 file.sh
+-rw-r--r-- 1 infinity infinity 26 Jan 4 10:59 file.sh:Zone.Identifier
+drwxr-xr-x 6 infinity infinity 4096 Dec 15 06:28 jwt-cracker
+drwx------ 3 infinity infinity 4096 Jan 11 2024 snap
+-rw-r--r-- 1 infinity infinity 148 Feb 1 09:57 testfile
+-rw-r--r-- 1 infinity infinity 0 Feb 1 10:12 x

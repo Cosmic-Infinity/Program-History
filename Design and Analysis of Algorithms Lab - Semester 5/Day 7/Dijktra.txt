@@ -1,0 +1,6 @@
+1. create a matrix from the dat file
+2. input no. of vertices, and the source vertex/node from the user 
+3. Create a function dijktra which takes 2 inputs, the adjacency matrix and the source vertex/index
+4. Take 3 arrays, distance (distance from source), parent(parent of said node), visited (boolean to mark visited or not)
+5. n^2 loop the matrix. if not visited i && distance of i < min_dis, then min_dist = dist_i, visited_i = true.
+6. 

@@ -1,0 +1,67 @@
+Multi-Client TCP via I/O multiplexing. This class, only try single client.
+
+we're not creating multiple processes/threads here.
+
+select() allows a program to monitor multiple file descriptors, waiting until one or more of the file descrip‐
+       tors become "ready" for some class of I/O operation (e.g., input possible).
+
+select monitors 3 types of file descriptors
+read fds : we call a FD "ready" when it does not block, i.e. some data is available to be read.
+write fds : we call a FD "ready" when it does not block, i.e. when data can be written without blocking
+except(-ional) fds : out of bound/urgent data.
+
+select also blocks, until any of the FDs is "ready", in which case it returns.
+
+So, select basically monitors the FDs, and tells us which FD is "ready".
+
+	int select(int nfds, fd_set *readfds, fd_set *writefds, fd_set *exceptfds, struct timeval *timeout);
+
+
+nfds = the highest (identifier) number of file descriptor to watch for + 1
+timeout = force return after this time even when none of the FDs are ready.
+
+
+SO how do we identify which type of FD caused the select to return? the return value of select
+-1 : error
+0 : timeout occurred (no FD became ready in time)
++ve : how many file descriptors are ready.
+
+
+
+hence, a sample implementation might look like :
+
+listen_fd = socket();
+fd_set all_fd, read_fd;
+FD_ZERO(&all_fd);
+FD_SET(listen_fd, &all_fd);
+int maxfd = listen_fd + 1;
+
+/*
+           struct timeval {
+               time_t      tv_sec;         // seconds = 5 for examlple
+               suseconds_t tv_usec;        // microseconds = 0 for example
+           };
+*/
+struct timeval timeout;
+timeout.tv_sec = 5;
+timeout.tv_usec = 0;
+
+while(1){
+	read_fd = all_fd; //keep a copy since select modifies the fd_set
+	int ret = select(maxfd, &read_fd, NULL, NULL, &timeout); //not interested in write and except fd here
+
+	if(ret > 0){
+		if(FD_ISSET(listen_fd, &read_fd)){ // check if listen_fd is ready	
+			data_fd = accept();
+			FD_SET(data_fd, &all_fd); //add the client fd to our master set
+			if(data_fd > maxfd - 1)
+				maxfd = data_fd + 1; //update maxfd if needed
+				
+		}
+		else if(FD_ISSET(data_fd, &read_fd)){
+			recv();
+			send();
+		}
+	}
+}
+

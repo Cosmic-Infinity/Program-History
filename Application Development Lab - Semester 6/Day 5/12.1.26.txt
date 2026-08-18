@@ -1,0 +1,26 @@
+Pandas is a powerful library generally used for:
+    Data Cleaning
+    Data Transformation
+    Data Analysis
+    Machine Learning
+    Data Visualization
+
+Pandas contains an extensive set of tools for working with dates, times, and time-indexed data as it was initially developed for financial modeling.
+
+Series - a list that can hold any type of data concurrently
+Dataframe - a flexible 2d matrix, which again, can concurrently hold different type of data. Say a whole csv file
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

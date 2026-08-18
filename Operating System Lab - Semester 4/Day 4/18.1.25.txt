@@ -1,0 +1,57 @@
+ls -l gives detail in the format
+
+-rwxrwxrwx
+
+the - is the type of file.
+r is for read
+w is for write
+x for execute
+any of rwx it could be a - defining that permission is not granted
+
+whenever an user is created, they may belong to a group.
+eg. say u1,u2,u3 belong to g1. and u4,u5,u6 belong to g2.
+
+if u1 creates file f1.txt.
+then the first tuple of rwx is for u1 (user permission)
+the second tuple of rwx is for g1 (user group permission)
+the third tuple of rwx is for g2 (other group permission)
+
+
+chmod (change permission)
+
+chmod u (user)        +(optin set)      r (read)	<filename>	[don't use space between u+r]
+      g (group)       -(option remove)  w (write)
+      o (other group)                   x (execute)
+      a (all)
+
+
+
+'|' is the piping operator used to chain multiple commands, where the output of one command is automatically piped into the input of next command
+
+
+
+$ wc (word count)
+outputs line count, word count, character count in that order
+can take parameters -l, -w, -c for each output individually
+
+
+
+while [condition]
+do
+statements...
+statements...
+done
+
+Command line arguments to a file.
+
+NOTE: In shell programming # is used to define comments
+NOTE: In shell programming, there are various built in variables, like 
+	$SHELL, 
+	$PS1 (contains the command prompt. override it change what is shown in "infinity@Silverstar:~$"), 
+	$PS2, (conatins secondary prompt)
+	$# (contains the number of parameters last passed through)
+	$* (contains those passed the values)
+use a dummy command like 
+$set 100 kiit 10.5
+to test the functionality
+additionally, $1 contains the first passed parameter, $2 the second, ... etc. Once you hit blank, that means no more parameters.

@@ -1,0 +1,1 @@
+Sir took theory class in lab, because the syllabus was due, and midsems were nearing.

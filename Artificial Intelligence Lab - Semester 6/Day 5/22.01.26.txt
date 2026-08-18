@@ -1,0 +1,13 @@
+A* Path Finding
+
+1 1 1 1 G 1 1 1
+1 1 1 1 1 1 1 1
+1 1 0 0 0 0 1 1
+1 1 0 1 1 0 1 1
+1 1 0 1 1 0 1 1
+1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1
+1 1 1 S 1 1 1 1 
+
+Assuming a 8x8 grid, with start and end blocks. 1 defining path, 0 defining balcked/wall.
+Using Euclidian distance as a heuristic function, and show the pathfinding.

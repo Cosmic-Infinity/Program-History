@@ -1,0 +1,20 @@
+Application development
+
+Application : computer application -> based on a language/stack/framework
+
+Here we will focus on ML applications 
+
+
+Decmber will focus on Python
+From January we'll try ML
+
+The assignments will be like Algorithm + Dataset = Model
+Examples will be shown, and similar questions will be given as assignments.
+
+There will be group projects. Max 3 members. Bases on capability of members.
+
+60+40
+the 40 can be skipped with a research paper
+
+
+

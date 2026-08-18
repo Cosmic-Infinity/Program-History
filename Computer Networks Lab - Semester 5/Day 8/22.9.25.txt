@@ -1,0 +1,45 @@
+22.9.25
+
+Practice for fragmentation
+
+Let's try the process of fragmentation and reassembly from the application layer.
+We will use a raw socket.
+We will do it over UDP since it doesn't already have fragmentation.
+
+Sender
+1. Enter a message.
+2. Enter the MTU.
+3. struct frag_details{
+	char fragments[100];
+	int MF;
+	int frag_offset;
+   }
+4. find out how many fragments? [print for debugging]
+5. populate each fragment details to the structure. [print for debugging]
+6. Send all the fragments to the other end. [print for debugging]
+7. Finally send a special end of message marker, say, "DONE". 
+
+Receiver
+1. struct recv_frag{
+	char fragments[100];
+	int MF;
+	int frag_offset;
+   }
+2. Receive the fragments and store it in the array (large size, for now)
+3. Once all the fragments are received, start the reassembly.
+	i. Search for the 1st fragment
+	ii. Search for the next fragment till we encounter a fragment with MF=0
+
+
+
+
+
+
+
+
+
+
+
+
+
+

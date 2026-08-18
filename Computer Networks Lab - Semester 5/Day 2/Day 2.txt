@@ -1,0 +1,156 @@
+28.7.25
+
+Socket Programming
+
+Application Layer [USER - developer/user has control]
+	   |
+	Socket - between these two layers to handle data transmission
+	   |
+Transport Layer [KERNAL - OS has control]
+
+user cannot directly communicate with the lower layers. but networking requires direct communication with lower layers to reach physical layer
+remember communication happens between two process/applications, hardware/device is only the medium.
+
+
+
+Socket
+ |- Connection Oriented [say TCP]
+ |- Connection-less [say UDP]
+
+
+We'll start with UDP here because it is easier for now.
+
+
+Sender.c
+	1. Socket API - create a socket
+	2. Bind API - gives a name to a socket/identifies a socket/binds a socket to a process [OPTIONAL]
+	3. Send(to - for UDP) API - send data
+	4. Receive(from - for UDP) API - receive data
+	5. Close API - close the socket(good practice)
+
+Receiver.c
+	1. Socket - create a socket
+	2. Bind API
+	3. Receive(from)
+	4. Send(to)
+	5. Close
+
+
+These APIs are predefined as C standard libraries. Remember to include the relevant headers in the C file.
+
+
+
+socket(domain, type, protocol) - learn more from > man socket
+
+domain = AF_INET (a macro standing for Address Family - Internet) - since we care about over the internet here for now
+	 AF_LOCAL
+	 AF_UNIX / AF_LOCAL
+	 AF_INET6
+	 ...
+
+
+type = SOCK_DGRAM (a connectionless socket) - since we are working with UDP
+
+protocol = 0 (telling kernal please populate this parameter on behalf of me. for internet domain, there is only 1 protocol anyways, UDP)
+
+
+returns : On success, a file descriptor (basically an identifier) for the new socket is returned.  On error, -1 is returned, and err.no. is set appropriately.
+P.S. always handle this error (-1) to make debugging easier. return 1 or exit(-1).
+
+
+
+A process is uniquely identified by a combination of an IP Address and Port no. (also protocol but ignore that for now)
+
+during binding, we associate this to the socket.
+
+
+int sock_fd = socket(___, ___, ___);
+
+(int) bind(int sockfd, const struct sockaddr *addr, socklen_t addrlen);
+		|			     |			|
+	the socket id	   to connect socket to process	   
+
+	struct sockaddr { //a generic structure for all domains. populating this sa_data[14] for ipv4 (4 byte ip, 2 byte port). we also have an alternate struct present in the 7th page of IP's manual. Linux ipv4 implementation
+               sa_family_t sa_family;
+               char        sa_data[14];
+           }
+
+alternate, (learn more at > man 7 ip)
+	
+	struct sockaddr_in { // specifically for internet
+               sa_family_t    sin_family; /* address family: AF_INET */
+               in_port_t      sin_port;   /* port in network byte order */
+               struct in_addr sin_addr;   /* internet address */
+           };
+
+	struct in_addr {
+               uint32_t       s_addr;     /* address in network byte order */
+           };
+
+
+
+now we have - 
+
+int sock_fd = socket(___, ___, ___);
+//handle error if any
+struct sockaddr_in process_sock; //holding details of own procss
+process_sock.sin_family = AF-INET;
+process_sock.sin_port = 6000; //say. the range is 0 to 65535
+process_sock.sin_addr.s_addr = INADDR_ANY; //auto assign your devices ip in uint32 format
+
+// now the socket address is struct sockaddr_in but we need struct sockaddr. so we type cast
+bind(sock_fd, (const struct sockaddr*)(&process_sock), sizeof(process_sock));
+//handle error (-1 for unsuccess)
+
+
+
+
+next up send. particularly, sendto() since we're dealing with UDP.
+
+(ssize_t) sendto(int sockfd, const void *buf, size_t len, int flags, const struct sockaddr *dest_addr, socklen_t addrlen);
+		   |			|		|	|				|		   |
+		socket fd	actual buffer	 sizeof(buf)	0	ip & port of receiver(not own)		sizeof(recv_sock)
+							|
+					preferably use strlen(buf) so we are only sending the required characters and not unnecessary blocks. again, this is a best practice, it might work with sizeof(), but sometimes with TCP there may be problem with garbage
+
+
+struct sockaddr_in recv_sock; //holding details of own procss
+recv_sock.sin_family = AF-INET;
+recv_sock.sin_port = 5000; //this we need to find for receiver
+recv_sock.sin_addr.s_addr = INADDR_ANY; //auto assign your devices ip in uint32 format. if on same device
+
+char buf[100] = "Hello";
+
+int snd_size =  sendto(sockfd, buf, sizeof(buf), 0, (const struct sockaddr*)(&recv_sock), sizeof(recv_sock));
+
+//if success, returns the number of bytes sent successfully. if error returns -1
+
+
+
+
+//task. study receive API
+
+
+4.8.25
+
+[no const here] struct sockaddr_in* sender_socket;
+int len = sizeof(sender_socket);
+(int) recvfrom(sockfd, buff, 100, (struct sockaddr*)&sender_socket, &len);
+
+
+remember for the receiver we do not know the size of the buffer since it is initially empty, and is populated by the OS. so we give it a buffer and set 100 is the max size (for example).
+also we leave a blank sockaddr_in, so OS can populate this field of the sender. Why? because we do not know who has sent the data before the data itself has been received. So we pass a blank sockaddr for OS to populate
+again, len we initialise with sizeof(sender_socket), but OS will upadate it as necessary, so we pass the address of the len.
+
+
+
+
+
+NOTE:
+gcc sender.c -o send
+gcc receiver.c -o recv
+
+remember to rename the output or all witll become a.out, and override each other
+
+
+

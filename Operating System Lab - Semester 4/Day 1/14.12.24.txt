@@ -1,0 +1,103 @@
+etc : has commands (programs) 
+bin : has commands (programs) 
+dev : has device (hardware) files  
+home : has the user home  
+mnt : all mounted drives  
+
+cd : change directory  
+pwd : present working directory  
+~ : represents user home  
+cd .. : go up a folder/directory  
+cd . : in current directory  
+ls : list files in current dir.
+
+
+Ctrl + c : Interrupt. Improperly closes. Eg. this will not save.
+Ctrl + d : Input Stop. Finish up.
+
+cd ../home/infinity : Relative Addressing (from relative to current location.)
+cd /home/infinity : Absolute Addressing (from root.)
+
+
+> ls -parameters
+
+use man ls to get the manual
+
+ls -l lists type of file, permission, owner, group owner, size, last modification date, name of file
+
+first character is the type of file.
+l - regular file, d - directory, b, c - device files
+the next 9 characters in groups of 3 (owner, group, other permission)
+r - read, w - write, x - execute.
+
+groups - group of users. file creator is the owner. the owner's group's other users are the owner's group and group permission applies to them.
+
+- cd parameters
+cd : only brings to home
+cd foldername_or_path : moves to foldername/path given
+cd / : only brings to root
+cd .. : go up a directory.
+
+- mkdir <name> : make directory
+mkdir <name> <name> : make multiple directories.
+mkdir "multi word name" : (can be single quote too)
+- rmdir : remove directory ONLY if empty.
+rmdir <name> <name> : multiple delete EMPTY directories.
+- cat : take input from non KB and outputs to monitor.
+cat↵
+text↵
+...same_text_output
+ctrl + d ↵ : end of input, end cat command.
+
+
+> Output Redirection (overrides if already present): can redirect the output from monitor to file. works with any command that sends output to say, the monitor.
+>> adds the output from the end of the file
+
+< Input Redirection can take the input from the file instead of the keyboard.
+cat < file.txt : set to take input from the filename.
+cat filename : works the same
+
+NOTE: output target is separate from the error target.
+
+cat something.txt 2>hi.txt
+say, something.txt doesn not exist. then, 2> will redirect errors to hi.txt
+
+NOTE:
+1> is the actual output redirection. (1 is optional)
+2> is the error output redirection. (2 is compulsory)
+
+
+cat <something.txt 1>output.txt 2>error.txt
+
+$rm filename : removes a file (delete)
+
+
+Q. Practice making directory structure.
+
+$mkdir -p CSE10/KIIT/{CSE/{SEM1,SEM2,SEM3},IT} CSE10/KIMS CSE10/KISS
+$touch CSE10/KIIT/CSE/SEM1/{BEE.txt,Chemistry.txt,"DE&LA.txt"} 
+$touch CSE10/KIIT/CSE/SEM2/{Physics.txt,SLS.txt,"T&NM.txt"} 
+$touch CSE10/KIIT/CSE/SEM3/{AFL.txt,DS.txt,DSD.txt}
+
+CSE10 
+├── KIIT
+│   ├── CSE
+│   │   ├── SEM1
+│   │   │   ├── BEE.txt
+│   │   │   ├── Chemistry.txt
+│   │   │   └── DE&LA.txt
+│   │   ├── SEM2
+│   │   │   ├── Physics.txt
+│   │   │   ├── SLS.txt
+│   │   │   └── T&NM.txt
+│   │   └── SEM3
+│   │       ├── AFL.txt
+│   │       ├── DS.txt
+│   │       └── DSD.txt
+│   └── IT
+├── KIMS
+└── KISS
+
+
+
+

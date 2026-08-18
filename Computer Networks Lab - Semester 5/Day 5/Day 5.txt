@@ -1,0 +1,63 @@
+//18.8.25
+
+
+Multi Client TCP
+
+TCP Server:
+	socket()
+	bind()
+	listen()-called once--------|
+	accept()-looped infinite----|
+	send()-loop		    |
+	recv()-loop		    |
+				    |
+TCP Client			    |
+	socket()		    |
+	[bind optional]		    |
+	connect()___________________|
+	send()-loop
+	recv()-loop
+	
+
+C1----|
+      |
+C2----|---S1
+      |
+C3----|
+
+
+
+listen() only creates a buffer
+accept() establishes the communication
+
+once the server's communication with client is over, close the client's file descriptor (as returned by the accept) on the server side.
+
+
+Application - HOST (uses host byte order)
+Transport---|
+Network-----|
+Data-Link---|----NETWORK (uses network byte order)
+Physical----|
+
+
+htons - host to network short
+htonl - host to network long
+ntohs - network to host short
+ntohl - network to host long
+
+remember port no. is 16bit? (2 byte short). So, why not use use that?
+> mysock.sin_port = htons(5000); //writing 5000 directly may or may not work all the. htons(5000) will always work if the port is available
+now for the receiver side? same logic. but
+> ntohs(mysock.sin_port) will output 5000
+
+similarly for IP address we will use the long version, since ofcourse that is 32bit (IPv4 4byte)
+
+use ifconfig to see you exact IP address.
+
+
+> mysock.sin_addr.s_addr = inet_addr("172.25.223.28"); // it automatically uses network byte order. so htonl() called internally
+we may alternatively also use.
+> int inet_aton("172.25.223.28", &mysock.sin_adrr); //does the same thing so the IP address converted to htonl() can stored in mysock.sin_adrr. -1 return means the conversion unsuccessful, perhaps invalid IP address?
+
+on the receiver end we can use ntohl() to convert it back to IP address for display purposes
+

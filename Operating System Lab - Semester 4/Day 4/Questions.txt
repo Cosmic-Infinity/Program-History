@@ -1,0 +1,112 @@
+
+
+1. Write a shell program/command to count the number of files in a directory
+$ ls -1 | wc -l (ls -l gives a long list, where each line is dedicated to a file. this output is piped into wc -l which counts the number of lines, this giving us a numerical value corresponding to it)
+
+n=`ls -l | wc -l`
+n=`expr $n - 1`
+echo "filecount is $n"
+
+
+2. Write a shell program to print even numbers upto 100.
+a=1
+while [ $a -le 100 ]
+do
+    x=`expr $a % 2`
+    if [ $x -eq 0 ]
+    then
+        echo $a
+    fi
+    a=`expr $a + 1`
+done
+
+
+
+3Q. Input a number. Check whether prime or composite.
+
+echo "Enter a number:"
+read n
+if [ $n -le 1 ]; then
+    echo "$n is neither prime nor composite."
+    exit 1
+fi
+i=2
+while [ $i -le $((n / 2)) ]; do
+    if [ $((n % i)) -eq 0 ]; then
+        echo "$n is a composite number."
+        exit 0
+    fi
+    i=$((i + 1))
+done
+echo "$n is a prime number."
+
+
+Q4. Input a number. Check whether perfect or not
+
+echo "Enter a number:"
+read n
+sum=0
+i=1
+while [ $i -le `expr $n / 2` ]; do
+    if [ `expr $n % $i` -eq 0 ]; then
+        sum=`expr $sum + $i`
+    fi
+    i=`expr $i + 1`
+done
+if [ $sum -eq $n ]; then
+    echo "$n is a perfect number."
+else
+    echo "$n is not a perfect number."
+fi
+
+5Q. Input a number. Check whether armstrong or not
+
+echo "Enter a number:"
+read n
+num=$n
+sum=0
+len=${#n}
+while [ $num -gt 0 ]; do
+    digit=$((num % 10))
+    power=1           
+    for ((i = 1; i <= len; i++)); do
+        power=$((power * digit))
+    done
+    sum=$((sum + power))       
+    num=$((num / 10))  
+done
+if [ $sum -eq $n ]; then
+    echo "$n is an Armstrong number."
+else
+    echo "$n is not an Armstrong number."
+fi
+
+
+Q6. Input a number. Print addition of digits
+echo "Enter a number:"
+read num
+sum=0
+while [ $num -gt 0 ]; do
+    digit=`expr $num % 10`
+    sum=`expr $sum + $digit`
+    num=`expr $num / 10`
+done
+echo "The sum of the digits is $sum."
+
+
+Q7. Dislay the fibonacci series
+
+echo "Enter the number of terms:"
+read n
+a=0
+b=1
+echo "Fibonacci series up to $n terms:"
+i=1
+while [ $i -le $n ]; do
+    echo -n "$a "
+    fn=`expr $a + $b`
+    a=$b
+    b=$fn
+    i=`expr $i + 1`
+done
+

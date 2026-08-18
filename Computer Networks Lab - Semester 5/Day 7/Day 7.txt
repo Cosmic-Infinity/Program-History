@@ -1,0 +1,34 @@
+We did some chats. Now, let's transfer some files.
+
+
+File Transfer
+
+Requirements:
+	1. Already established (connect, listen, accept)
+	2. Server announces list of files present under the current directory
+	3. Client then requests which one file it wants to download
+	4. The server uploads the requests the client
+
+
+TCP Client
+//establishment
+fopen() //in write mode. or append mode. the write mode will override if you fclose and reopen. until then it will also append.
+recv()----|
+fwrite()--| //loop
+
+check for the special EOF marker
+
+
+TCP Server
+//establishment
+system() //facilitates running system commands via the program 
+	system("ls > res.txt"); //server collects the filenames in res.txt file
+fopen() //open the file in read mode
+
+fread()-| //read from the file. may use fscanf()too, but this is faster and more advance
+	|	fread(sendbuffer, size_of_each_data_item_sizeof(char), how_many_data_members_sizeof(sendbuffer), ptr)
+send()--|
+feof()--| //loop till the eof marker is reached
+
+send a special marker to the client to tell the client that all the file has been sent till EOF
+
